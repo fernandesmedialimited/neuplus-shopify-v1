@@ -1,0 +1,159 @@
+{%- comment -%}
+  Shows the collection's own title and description (Shopify admin > Products > Collections),
+  so each collection page carries its own copy and a single h1.
+
+  "Part" lets the description be split around the product grid: "Intro" is everything
+  before the description's first h2 (shown above the products), "Rest" is the first h2
+  onwards (shown below them).
+{%- endcomment -%}
+{%- liquid
+  assign current_collection = closest.collection
+  assign description = current_collection.description | strip
+  assign intro = description
+  assign rest = ''
+
+  if description contains '<h2'
+    assign intro = description | split: '<h2' | first
+    assign rest = description | remove_first: intro
+  endif
+
+  case block.settings.part
+    when 'intro'
+      assign body = intro
+    when 'rest'
+      assign body = rest
+    else
+      assign body = description
+  endcase
+
+  assign body_text = body | strip_html | strip
+  if body_text == blank and block.settings.part != 'rest'
+    assign body = block.settings.fallback_text
+  endif
+
+  assign heading = block.settings.heading | default: current_collection.title
+-%}
+
+{%- if block.settings.show_heading or body != blank -%}
+  <div
+    class="neu-collection-description neu-collection-description--{{ block.settings.part }} spacing-style"
+    style="{% render 'spacing-padding', settings: block.settings %}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.show_heading and heading != blank -%}
+      <h1 class="neu-collection-description__title">{{ heading | escape }}</h1>
+    {%- endif -%}
+    {%- if body != blank -%}
+      <div class="neu-collection-description__body rte">
+        {{ body }}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .neu-collection-description {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .neu-collection-description__title {
+    margin: 0;
+    font-size: var(--font-h2--size);
+    line-height: var(--font-h2--line-height);
+  }
+
+  .neu-collection-description__body {
+    max-width: 72ch;
+  }
+
+  .neu-collection-description__body :is(h2, h3) {
+    margin-block: 1.6em 0.5em;
+    font-family: var(--font-h4--family);
+    font-weight: var(--font-h4--weight);
+    font-size: var(--font-h4--size);
+    line-height: var(--font-h4--line-height);
+    letter-spacing: var(--font-h4--letter-spacing);
+  }
+
+  .neu-collection-description__body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .neu-collection-description__body :is(p, ul, ol) + :is(p, ul, ol) {
+    margin-block-start: 0.75em;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection description",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows this collection's title and description from Shopify admin. Edit the copy there, under Products > Collections."
+    },
+    {
+      "type": "select",
+      "id": "part",
+      "label": "Part of the description",
+      "options": [
+        { "value": "full", "label": "All of it" },
+        { "value": "intro", "label": "Intro (before the first heading)" },
+        { "value": "rest", "label": "Rest (from the first heading)" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show collection title as main heading (h1)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading override",
+      "info": "Leave blank to use the collection title"
+    },
+    {
+      "type": "richtext",
+      "id": "fallback_text",
+      "label": "Text when the collection has no description"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection description",
+      "category": "t:categories.collection"
+    }
+  ]
+}
+{% endschema %}

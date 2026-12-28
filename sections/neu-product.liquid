@@ -124,15 +124,17 @@
             </div>
           {%- endif -%}
         </neu-gallery>
-
-        {% render 'neu-product-tabs', section: section, product: product, suffix: 'd', class: 'neu-tabs--desktop' %}
       </div>
 
       <div class="neu-product__info">
         {% content_for 'blocks' %}
       </div>
 
-      {% render 'neu-product-tabs', section: section, product: product, suffix: 'm', class: 'neu-tabs--mobile' %}
+      {%- comment -%}
+        Rendered once so search engines see the description a single time. CSS grid areas
+        place it under the gallery on desktop and under the buy box on mobile.
+      {%- endcomment -%}
+      {% render 'neu-product-tabs', section: section, product: product, suffix: 'tabs', class: 'neu-product__tabs' %}
     </div>
   </div>
 
