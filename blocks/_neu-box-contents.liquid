@@ -1,0 +1,118 @@
+{%- comment -%}
+  What's in the box: shown instead of plan cards on a product with nothing to choose,
+  such as the discovery box. The buy box adds the product itself.
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product | default: product
+  assign v = p.selected_or_first_available_variant
+  assign s = block.settings
+  assign shots = s.shots | default: 1 | at_least: 1
+  # Rounded to the nearest penny, the same as the plan cards
+  assign per_shot = v.price | times: 1.0 | divided_by: shots | round
+-%}
+
+<div class="neu-box" {{ block.shopify_attributes }}>
+  <div class="neu-box__head">
+    <span class="neu-eyebrow">{{ s.heading | escape }}</span>
+    {%- if s.summary != blank -%}
+      <span>{{ s.summary | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <ul class="neu-box__items">
+    {%- for i in (1..2) -%}
+      {%- liquid
+        assign label_key = 'item_' | append: i | append: '_label'
+        assign image_key = 'item_' | append: i | append: '_image'
+        assign image = s[image_key]
+      -%}
+      {%- if s[label_key] != blank -%}
+        <li class="neu-box__item">
+          {%- if image != blank -%}
+            {{
+              image
+              | image_url: width: 640
+              | image_tag:
+                widths: '240, 320, 480, 640',
+                sizes: '(min-width: 990px) 260px, 45vw',
+                loading: 'lazy',
+                class: 'neu-box__image',
+                alt: ''
+            }}
+          {%- endif -%}
+          <span class="neu-box__label">{{ s[label_key] | escape }}</span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+
+  <div class="neu-box__foot">
+    <span>{{ s.note | escape }}</span>
+    <strong>{{ per_shot | money }} per shot</strong>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "What's in the box",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "For a product with nothing to choose, such as the Discovery Box. Use it instead of plan cards."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What's in the box"
+    },
+    {
+      "type": "text",
+      "id": "summary",
+      "label": "Contents summary",
+      "default": "12 × 60ml shots"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_1_image",
+      "label": "First flavour image"
+    },
+    {
+      "type": "text",
+      "id": "item_1_label",
+      "label": "First flavour",
+      "default": "6 × Lemon & Ginger"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_2_image",
+      "label": "Second flavour image"
+    },
+    {
+      "type": "text",
+      "id": "item_2_label",
+      "label": "Second flavour",
+      "default": "6 × Mixed Berry"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "One-time purchase, no subscription"
+    },
+    {
+      "type": "number",
+      "id": "shots",
+      "label": "Shots in the box",
+      "info": "Used for the per-shot price",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "What's in the box"
+    }
+  ]
+}
+{% endschema %}
