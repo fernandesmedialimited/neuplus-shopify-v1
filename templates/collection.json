@@ -12,6 +12,18 @@
     "section_E3hgPz": {
       "type": "section",
       "blocks": {
+        "collection_intro": {
+          "type": "neu-collection-description",
+          "settings": {
+            "part": "intro",
+            "show_heading": true,
+            "heading": "",
+            "fallback_text": "<p>Ready-to-drink 60ml NAD+ shots in Mixed Berry and Lemon & Ginger. Caffeine-free, Informed Sport batch-tested and made in the UK.</p>",
+            "padding-block-start": 0,
+            "padding-block-end": 0
+          },
+          "blocks": {}
+        },
         "text_cRnAUQ": {
           "type": "text",
           "name": "t:names.heading",
@@ -35,7 +47,8 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "blocks": {}
+          "blocks": {},
+          "disabled": true
         },
         "text_UBHNmj": {
           "type": "text",
@@ -60,10 +73,12 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "blocks": {}
+          "blocks": {},
+          "disabled": true
         }
       },
       "block_order": [
+        "collection_intro",
         "text_cRnAUQ",
         "text_UBHNmj"
       ],
@@ -281,6 +296,17 @@
     "section_TyM7fQ": {
       "type": "section",
       "blocks": {
+        "collection_rest": {
+          "type": "neu-collection-description",
+          "settings": {
+            "part": "rest",
+            "show_heading": false,
+            "heading": "",
+            "padding-block-start": 48,
+            "padding-block-end": 48
+          },
+          "blocks": {}
+        },
         "text_anCJt7": {
           "type": "text",
           "name": "t:names.text",
@@ -304,10 +330,12 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "blocks": {}
+          "blocks": {},
+          "disabled": true
         }
       },
       "block_order": [
+        "collection_rest",
         "text_anCJt7"
       ],
       "name": "t:names.custom_section",
@@ -474,7 +502,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Neu+ is designed for consistent daily use as part of a long-term approach to wellness and healthy aging.</p>",
+                    "text": "<p>Neu+ is designed for consistent daily use as part of your everyday routine.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",

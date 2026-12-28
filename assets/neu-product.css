@@ -157,13 +157,34 @@
 .neu-product__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 56px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'media info'
+    'tabs info';
+  column-gap: 56px;
   align-items: start;
+}
+
+.neu-product__media {
+  grid-area: media;
+}
+
+.neu-product__info {
+  grid-area: info;
+}
+
+.neu-product__tabs {
+  grid-area: tabs;
 }
 
 @media (max-width: 989px) {
   .neu-product__grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'media'
+      'info'
+      'tabs';
     gap: 32px;
   }
 }
@@ -434,18 +455,6 @@
 @media (max-width: 749px) {
   .neu-tabs__list {
     gap: 24px;
-  }
-}
-
-@media (max-width: 989px) {
-  .neu-tabs--desktop {
-    display: none;
-  }
-}
-
-@media (min-width: 990px) {
-  .neu-tabs--mobile {
-    display: none;
   }
 }
 
