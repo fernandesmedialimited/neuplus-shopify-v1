@@ -137,7 +137,7 @@ class NeuBuyBox extends HTMLElement {
       input.addEventListener('change', () => this.onOptionChange())
     );
     this.plans.forEach((plan) => {
-      plan.querySelector('.neu-plan__radio')?.addEventListener('change', () => this.update());
+      plan.querySelector('.neu-plan__radio')?.addEventListener('change', () => this.selectPlan(plan));
       plan.querySelectorAll('[data-purchase]').forEach((input) =>
         input.addEventListener('change', () => this.selectPlan(plan))
       );
@@ -169,14 +169,22 @@ class NeuBuyBox extends HTMLElement {
   selectPlan(plan) {
     const radio = plan.querySelector('.neu-plan__radio');
     if (radio && !radio.checked) radio.checked = true;
+    if (radio) this.rememberPlan(radio.id);
     this.update();
   }
 
   /**
    * Opens on the card a link asks for, e.g. ?variant=…&selling_plan=… from the home page buttons.
-   * Without one, the card marked as selected in the editor stays selected.
+   * A link with only a variant (the product cards on collection pages) opens on the card marked as selected
+   * in the editor if that card sells the same pack. Going back or reloading keeps the shopper's own choice.
    */
   selectPlanFromUrl() {
+    const remembered = this.rememberedPlan();
+    if (remembered) {
+      remembered.checked = true;
+      return;
+    }
+
     const params = new URLSearchParams(window.location.search);
     const planId = params.get('selling_plan');
     const linked = this.data.variants.find((variant) => String(variant.id) === params.get('variant'));
@@ -186,9 +194,37 @@ class NeuBuyBox extends HTMLElement {
 
     const match =
       (planId && candidates.find((plan) => this.priceFor(plan).planId === planId)) ||
-      (linked && (candidates.find((plan) => plan.dataset.planType === 'one_time') || candidates[0]));
+      (linked &&
+        (candidates.find((plan) => plan.querySelector('.neu-plan__radio')?.defaultChecked) ||
+          candidates.find((plan) => plan.dataset.planType === 'one_time') ||
+          candidates[0]));
     const radio = match && match.querySelector('.neu-plan__radio');
     if (radio) radio.checked = true;
+  }
+
+  get planKey() {
+    return `neu-plan:${window.location.pathname}`;
+  }
+
+  /** @param {string} radioId */
+  rememberPlan(radioId) {
+    try {
+      window.sessionStorage.setItem(this.planKey, radioId);
+    } catch {
+      // Storage can be blocked; the page then opens on the linked or default card
+    }
+  }
+
+  /** The card picked earlier in this tab, only when the page is reloaded or reopened with back/forward. */
+  rememberedPlan() {
+    const [navigation] = window.performance.getEntriesByType('navigation');
+    if (!navigation || navigation.type === 'navigate') return null;
+    try {
+      const id = window.sessionStorage.getItem(this.planKey);
+      return this.plans.map((plan) => plan.querySelector('.neu-plan__radio')).find((radio) => radio && radio.id === id);
+    } catch {
+      return null;
+    }
   }
 
   get selectedPlan() {
