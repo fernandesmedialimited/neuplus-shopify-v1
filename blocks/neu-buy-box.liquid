@@ -1,4 +1,5 @@
 {%- liquid
+  # Never give this block a product setting: closest.product would then return that product, not the page's
   assign p = closest.product | default: product
   assign v = p.selected_or_first_available_variant
   assign form_id = 'NeuBuyForm-' | append: block.id
@@ -65,11 +66,10 @@
           </div>
         </fieldset>
       {%- endfor -%}
-      {%- assign other = block.settings.picker_link_product -%}
-      {%- if block.settings.picker_link_label != blank and other != blank and other.id != p.id -%}
+      {%- if block.settings.picker_link_label != blank and block.settings.picker_link_url != blank -%}
         <p class="neu-buy__picker-link">
-          <a class="neu-buy__link" href="{{ other.url }}">
-            {{- block.settings.picker_link_label | escape }}, {{ other.price | money_without_trailing_zeros -}}
+          <a class="neu-buy__link" href="{{ block.settings.picker_link_url }}">
+            {{- block.settings.picker_link_label | escape -}}
           </a>
         </p>
       {%- endif -%}
@@ -213,13 +213,12 @@
       "type": "text",
       "id": "picker_link_label",
       "label": "Link under the flavour picker",
-      "info": "Points to the product below and ends with its price. Leave blank to hide."
+      "info": "Leave blank to hide"
     },
     {
-      "type": "product",
-      "id": "picker_link_product",
-      "label": "Product for that link",
-      "info": "e.g. the Discovery Box"
+      "type": "url",
+      "id": "picker_link_url",
+      "label": "Link under the flavour picker goes to"
     },
     {
       "type": "text",
