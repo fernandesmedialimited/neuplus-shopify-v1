@@ -28,7 +28,7 @@
             "icon": "shopify://shop_images/informed_sport_icon_a0e35c29-96f6-4d4c-a9f6-7bf9e3831094.png",
             "icon_svg": "",
             "line_1": "INFORMED SPORT",
-            "line_2": "CERTIFIED"
+            "line_2": "BATCH-TESTED"
           }
         },
         "trust_item_xntLnT": {
@@ -469,7 +469,7 @@
           "type": "text",
           "name": "t:names.text",
           "settings": {
-            "text": "<h4>INFORMED SPORT CERTIFIED +</h4>",
+            "text": "<h4>INFORMED SPORT BATCH-TESTED +</h4>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",

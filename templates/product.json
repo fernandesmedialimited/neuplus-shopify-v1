@@ -31,7 +31,7 @@
             "subtitle": "One 60ml NAD+ shot. Every morning.",
             "pill_1": "12, 24 or 36 shots",
             "pill_2": "See prices by pack",
-            "text": "<p><strong>Your daily NAD+ shot.</strong></p><p>One 60ml shot with 300mg NR (nicotinamide riboside), 250mg TMG and 80mg vitamin C, which contributes to the reduction of tiredness and fatigue. Caffeine-free. Informed Sport certified.</p>",
+            "text": "<p><strong>Your daily NAD+ shot.</strong></p><p>One 60ml shot with 300mg NR (nicotinamide riboside), 250mg TMG and 80mg vitamin C, which contributes to the reduction of tiredness and fatigue. Caffeine-free. Every batch Informed Sport tested.</p>",
             "link_label": "See what's in each shot",
             "link_url": "#neu-ingredients"
           },
@@ -213,7 +213,7 @@
           "settings": {
             "style": "outline",
             "icon": "star",
-            "title": "Stocked in Harrods and 22 Day Lewis pharmacies. Informed Sport certified.",
+            "title": "Stocked in Harrods and 22 Day Lewis pharmacies. Every batch Informed Sport tested.",
             "link_label": "",
             "image": "shopify://shop_images/harrods-doorman-crop.jpg"
           },
@@ -291,7 +291,7 @@
         "tab_2_content": "<p>NAD is a molecule your cells use to turn food into energy.</p><p>Each shot contains 300mg of nicotinamide riboside (NR), a form of vitamin B3 your body can use to make NAD. The formula also contains 250mg of TMG and 80mg of vitamin C, which contributes to the reduction of tiredness and fatigue.</p>",
         "tab_3_label": "Benefits",
         "tab_3_source": "custom",
-        "tab_3_content": "<h3>What is in every shot</h3><ul><li>300mg nicotinamide riboside (NR)</li><li>250mg TMG</li><li>80mg vitamin C, which contributes to the reduction of tiredness and fatigue</li><li>No caffeine, no stimulants</li><li>Informed Sport certified</li></ul><h3>How to take it</h3><p>Take one 60ml shot daily. Shake well. Make it part of your morning routine.</p><h3>How to store it</h3><p>Keep unopened bottles in a cool, dry place out of direct sunlight. Drink immediately after opening. Check the lid for the best-before date.</p><h3>Warnings / disclaimers</h3><p>Not recommended for individuals under 18 years of age, or those who are pregnant, breastfeeding, or trying to conceive. If you are taking any medication or have a medical condition, please consult a healthcare professional before use. Keep out of sight and reach of children. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle. Do not exceed the recommended daily dose.</p>",
+        "tab_3_content": "<h3>What is in every shot</h3><ul><li>300mg nicotinamide riboside (NR)</li><li>250mg TMG</li><li>80mg vitamin C, which contributes to the reduction of tiredness and fatigue</li><li>No caffeine, no stimulants</li><li>Every batch Informed Sport tested</li></ul><h3>How to take it</h3><p>Take one 60ml shot daily. Shake well. Make it part of your morning routine.</p><h3>How to store it</h3><p>Keep unopened bottles in a cool, dry place out of direct sunlight. Drink immediately after opening. Check the lid for the best-before date.</p><h3>Warnings / disclaimers</h3><p>Not recommended for individuals under 18 years of age, or those who are pregnant, breastfeeding, or trying to conceive. If you are taking any medication or have a medical condition, please consult a healthcare professional before use. Keep out of sight and reach of children. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle. Do not exceed the recommended daily dose.</p>",
         "show_sticky_bar": true,
         "sticky_button_label": "Add to cart",
         "sticky_button_short_label": "Add",
@@ -605,7 +605,7 @@
           "type": "question",
           "settings": {
             "question": "Is NEU+ vegan and gluten-free?",
-            "answer": "<p>Yes. NEU+ is vegan, gluten-free, sugar-free and made in the UK. Each batch is third-party tested and Informed Sport certified for safe use by athletes.</p>",
+            "answer": "<p>Yes. NEU+ is vegan, gluten-free, sugar-free and made in the UK. Every batch is tested for banned substances under the Informed Sport programme.</p>",
             "open": false
           }
         },
