@@ -32,6 +32,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {% endif %}
 
     {%- render 'meta-tags' -%}
+    {% comment %} Keep /collections/all out of Google so it doesn't compete with /collections/nad-shots {% endcomment %}
+    {% if request.path == '/collections/all' %}<meta name="robots" content="noindex, follow">{% endif %}
     {%- render 'stylesheets' -%}
     {{ 'neu-klaviyo.css' | asset_url | stylesheet_tag }}
     {%- render 'fonts' -%}
