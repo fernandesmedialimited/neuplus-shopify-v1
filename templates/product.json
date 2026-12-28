@@ -43,7 +43,7 @@
             "show_options": true,
             "plan_option": "Pack Types",
             "picker_link_label": "Can't decide? Try both in the Discovery Box",
-            "picker_link_product": "neu-daily-nad-shots-12-shot-mixed-discovery-box",
+            "picker_link_url": "shopify://products/neu-daily-nad-shots-12-shot-mixed-discovery-box",
             "plans_label": "Choose a plan",
             "show_quantity": true,
             "button_label": "Add to cart",
