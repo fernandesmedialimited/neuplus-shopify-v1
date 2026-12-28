@@ -1,0 +1,577 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "neu-product",
+      "blocks": {
+        "rating": {
+          "type": "neu-rating",
+          "settings": {
+            "fallback_rating": "",
+            "fallback_count": "",
+            "show_count": true,
+            "rating_label": "Rated",
+            "reviews_link": "#neu-reviews",
+            "proof_text": "Trusted by 2,400+ people"
+          },
+          "blocks": {}
+        },
+        "intro": {
+          "type": "neu-intro",
+          "settings": {
+            "title": "NEU+ Discovery Box",
+            "subtitle": "Both flavours. 12 shots. One box.",
+            "pill_1": "12 shots",
+            "pill_2": "6 of each flavour",
+            "text": "<p><strong>New to NEU+? Start here.</strong></p><p>Each 60ml shot has 300mg NR (nicotinamide riboside), 250mg TMG and 80mg vitamin C, which contributes to the reduction of tiredness and fatigue. Caffeine-free. Informed Sport certified.</p>",
+            "link_label": "See what's in each shot",
+            "link_url": "#neu-ingredients"
+          },
+          "blocks": {}
+        },
+        "buy": {
+          "type": "neu-buy-box",
+          "settings": {
+            "show_options": true,
+            "plan_option": "Pack Types",
+            "plans_label": "Choose a plan",
+            "show_quantity": true,
+            "button_label": "Add to cart",
+            "button_link_label": "Already have a favourite? Shop one flavour",
+            "button_link_url": "shopify://products/neu-plus-nad-shots",
+            "shipping_text": "Free mainland UK delivery on all orders",
+            "dispatch_text": "Dispatched within 2–3 working days",
+            "show_dynamic_checkout": true,
+            "instalments_text": "<p>Choose <strong>Klarna</strong> at checkout to split orders over £50 into <strong>3 interest-free payments</strong>.</p>",
+            "show_payment_icons": true
+          },
+          "blocks": {
+            "contents": {
+              "type": "_neu-box-contents",
+              "settings": {
+                "heading": "What's in the box",
+                "summary": "12 × 60ml shots",
+                "item_1_image": "shopify://shop_images/frame_1-4.jpg",
+                "item_1_label": "6 × Lemon & Ginger",
+                "item_2_image": "shopify://shop_images/frame_1-27.jpg",
+                "item_2_label": "6 × Mixed Berry",
+                "note": "One-time purchase, no subscription",
+                "shots": 12
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "contents"
+          ]
+        },
+        "delivery": {
+          "type": "neu-perk-card",
+          "settings": {
+            "style": "tint",
+            "icon": "truck",
+            "title": "Free mainland UK delivery on all orders, dispatched within 2–3 working days",
+            "link_label": "Delivery information",
+            "link_url": "/policies/shipping-policy",
+            "image": "shopify://shop_images/neu-plus-perk-coffee-tray.jpg"
+          },
+          "blocks": {}
+        },
+        "rewards": {
+          "type": "neu-perk-card",
+          "disabled": true,
+          "settings": {
+            "style": "outline",
+            "icon": "gift",
+            "title": "Earn NEU+ points — free socks for new subscribers",
+            "link_label": "Learn more about NEU+ rewards",
+            "link_url": "",
+            "image": "shopify://shop_images/neu-plus-perk-bath-tap.jpg"
+          },
+          "blocks": {}
+        },
+        "harrods": {
+          "type": "neu-perk-card",
+          "settings": {
+            "style": "outline",
+            "icon": "star",
+            "title": "Stocked in Harrods and 22 Day Lewis pharmacies. Informed Sport certified.",
+            "link_label": "",
+            "image": "shopify://shop_images/harrods-doorman-crop.jpg"
+          },
+          "blocks": {}
+        },
+        "trust": {
+          "type": "neu-trust-icons",
+          "settings": {},
+          "blocks": {
+            "t1": {
+              "type": "_neu-trust-item",
+              "settings": {
+                "icon": "shield",
+                "label": "UK-Made",
+                "link": ""
+              },
+              "blocks": {}
+            },
+            "t2": {
+              "type": "_neu-trust-item",
+              "settings": {
+                "icon": "medal",
+                "label": "Informed Sport",
+                "link": ""
+              },
+              "blocks": {}
+            },
+            "t3": {
+              "type": "_neu-trust-item",
+              "settings": {
+                "icon": "check",
+                "label": "No subscription",
+                "link": ""
+              },
+              "blocks": {}
+            },
+            "t4": {
+              "type": "_neu-trust-item",
+              "settings": {
+                "icon": "box",
+                "label": "Returns policy",
+                "link": "/policies/refund-policy"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        }
+      },
+      "block_order": [
+        "rating",
+        "intro",
+        "harrods",
+        "buy",
+        "delivery",
+        "rewards",
+        "trust"
+      ],
+      "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_root": "Shop",
+        "breadcrumb_label": "",
+        "breadcrumb_url": "",
+        "badge": "Bestseller",
+        "tab_1_label": "Overview",
+        "tab_1_source": "description",
+        "tab_1_content": "",
+        "tab_2_label": "The Science",
+        "tab_2_source": "custom",
+        "tab_2_content": "<p>NAD is a molecule your cells use to turn food into energy.</p><p>Each shot contains 300mg of nicotinamide riboside (NR), a form of vitamin B3 your body can use to make NAD. The formula also contains 250mg of TMG and 80mg of vitamin C, which contributes to the reduction of tiredness and fatigue.</p>",
+        "tab_3_label": "Benefits",
+        "tab_3_source": "custom",
+        "tab_3_content": "<h3>What is in every shot</h3><ul><li>300mg nicotinamide riboside (NR)</li><li>250mg TMG</li><li>80mg vitamin C, which contributes to the reduction of tiredness and fatigue</li><li>No caffeine, no stimulants</li><li>Informed Sport certified</li></ul><h3>How to take it</h3><p>Take one 60ml shot daily. Shake well. Make it part of your morning routine.</p><h3>How to store it</h3><p>Keep unopened bottles in a cool, dry place out of direct sunlight. Drink immediately after opening. Check the lid for the best-before date.</p><h3>Warnings / disclaimers</h3><p>Not recommended for individuals under 18 years of age, or those who are pregnant, breastfeeding, or trying to conceive. If you are taking any medication or have a medical condition, please consult a healthcare professional before use. Keep out of sight and reach of children. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle. Do not exceed the recommended daily dose.</p>",
+        "show_sticky_bar": true,
+        "sticky_button_label": "Add to cart",
+        "sticky_button_short_label": "Add",
+        "sticky_view_cart_label": "View cart",
+        "sticky_view_cart_short_label": "View",
+        "sticky_checkout_label": "Checkout"
+      }
+    },
+    "featured_in": {
+      "type": "neu-marquee",
+      "blocks": {
+        "f1": {
+          "type": "item",
+          "settings": {
+            "text": "As featured in",
+            "size": "small"
+          }
+        },
+        "f2": {
+          "type": "item",
+          "settings": {
+            "text": "Men's Fitness",
+            "size": "large"
+          }
+        },
+        "f3": {
+          "type": "item",
+          "settings": {
+            "text": "Top Santé",
+            "size": "large"
+          }
+        },
+        "f4": {
+          "type": "item",
+          "settings": {
+            "text": "Women's Fitness",
+            "size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "speed": 40,
+        "padding": 24,
+        "background": "#0b0b0b"
+      }
+    },
+    "certifications": {
+      "type": "neu-certifications",
+      "blocks": {
+        "c1": {
+          "type": "cert",
+          "settings": {
+            "icon": "shield",
+            "title": "Informed Sport",
+            "text": "Batch tested"
+          }
+        },
+        "c2": {
+          "type": "cert",
+          "settings": {
+            "icon": "leaf",
+            "title": "Vegan",
+            "text": "Plant-based formula"
+          }
+        },
+        "c3": {
+          "type": "cert",
+          "settings": {
+            "icon": "no-gmo",
+            "title": "GMO-free",
+            "text": "No modified ingredients"
+          }
+        },
+        "c4": {
+          "type": "cert",
+          "settings": {
+            "icon": "factory",
+            "title": "Made in Britain",
+            "text": "Manufactured in the UK"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "eyebrow": "Made right. Tested independently.",
+        "heading": "Certifications & standards",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "reviews": {
+      "type": "neu-reviews",
+      "blocks": {
+        "judge_me_reviews_review_widget_WAC6ji": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        },
+        "judge_me_reviews_cards_carousel_neu": {
+          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "show_sample_reviews": false,
+            "reviews_selection": "product_reviews",
+            "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
+            "star_rating": "4_to_5_star",
+            "show_review_media": true,
+            "display_order": "media_first",
+            "no_image_fallback": "review_text_only",
+            "max_reviews": 20,
+            "review_length": "small",
+            "text_size": "medium",
+            "image_ratio": "1",
+            "reviews_shown": 4,
+            "show_reviewer_name": true,
+            "show_product_name": true,
+            "hide_arrows_mobile": true,
+            "arrows_position": "sides",
+            "max_width": 1100,
+            "corner_styling": "soft",
+            "header_text_color": "#000000",
+            "text_color": "#000000",
+            "card_color": "#f9f9f9",
+            "stars_color": "",
+            "arrows_color": "#000000",
+            "transition_speed": 5,
+            "header_text": "Customer Reviews.",
+            "show_average_rating": true,
+            "rating_display": "default"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_WAC6ji",
+        "judge_me_reviews_cards_carousel_neu"
+      ],
+      "settings": {
+        "source": "judgeme",
+        "hide_app_widget": true,
+        "judgeme_limit": 20,
+        "eyebrow": "Customer reviews",
+        "fallback_rating": "",
+        "fallback_count": "",
+        "button_label": "Write a review",
+        "button_url": "#judgeme_product_reviews",
+        "speed": 60,
+        "padding_top": 64,
+        "padding_bottom": 80
+      }
+    },
+    "stats": {
+      "type": "neu-stats-band",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "300mg",
+            "label": "Nicotinamide Riboside"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "250mg",
+            "label": "Betaine (TMG)"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "80mg",
+            "label": "Vitamin C"
+          }
+        },
+        "s4": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "label": "Caffeine or sugar"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/neu-plus-stats-band-two-bottles.jpg",
+        "heading": "The daily <em>shot</em> with heavyweight credentials",
+        "button_label": "See what's in each shot",
+        "button_url": "",
+        "background": "#e8e2d5",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "faq": {
+      "type": "neu-faq",
+      "blocks": {
+        "box": {
+          "type": "question",
+          "settings": {
+            "question": "What's in the Discovery Box?",
+            "answer": "<p>Twelve 60ml shots: 6 Mixed Berry and 6 Lemon & Ginger. It's a one-time purchase, so there's no subscription to cancel.</p>",
+            "open": true
+          }
+        },
+        "after_box": {
+          "type": "question",
+          "settings": {
+            "question": "What can I order once I have a favourite?",
+            "answer": "<p>12, 24 or 36 shots of <a href=\"shopify://products/neu-plus-nad-shots\">one flavour</a>. You can subscribe on 24 or 36 shots and save up to 15%.</p>",
+            "open": false
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "When will I notice a difference?",
+            "answer": "<p>In clinical studies, daily NR raised blood NAD+ levels within 2 weeks, and they stayed raised with continued use (Conze et al., 2019). How that feels differs from person to person, so we suggest taking one shot every day for at least 8 weeks before you judge it.</p>",
+            "open": false
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What is Nicotinamide Riboside (NR)?",
+            "answer": "<p>NR is a form of vitamin B3 and a direct precursor to NAD+, the molecule every cell needs to produce energy. NAD+ levels fall by around half between the ages of 40 and 60, and NR is one of the most studied ways to raise them.</p>",
+            "open": false
+          }
+        },
+        "nmn": {
+          "type": "question",
+          "settings": {
+            "question": "NR or NMN: what's the difference?",
+            "answer": "<p>Both are NAD+ precursors. NR has the larger body of completed human clinical trials, showing it is absorbed (Trammell et al., 2016) and, in a randomised, placebo-controlled trial, that it raises blood NAD+ (Martens et al., 2018). NMN is a larger molecule with far fewer human trials so far. That's why NEU+ uses NR.</p>",
+            "open": false
+          }
+        },
+        "format": {
+          "type": "question",
+          "settings": {
+            "question": "Why a shot rather than capsules or an IV drip?",
+            "answer": "<p>One 60ml shot gives you 300mg NR with TMG and vitamin C, so there are no pills to swallow and it fits into your morning. NR taken by mouth is absorbed and raises NAD+ levels (Trammell et al., 2016). IV NAD+ drips need a clinic visit; NEU+ is made for steady daily use, which is how NR has been studied.</p>",
+            "open": false
+          }
+        },
+        "safety": {
+          "type": "question",
+          "settings": {
+            "question": "Is NR safe to take long term?",
+            "answer": "<p>NR has been well tolerated in human trials. In a randomised, placebo-controlled study, healthy adults took up to 1,000mg daily for 8 weeks with no serious side effects (Conze et al., 2019). Each NEU+ shot contains 300mg, and unlike niacin, NR doesn't cause flushing. If you're pregnant, breastfeeding, under 18, taking medication or have a medical condition, check with a healthcare professional first.</p>",
+            "open": false
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Is NEU+ vegan and gluten-free?",
+            "answer": "<p>Yes. NEU+ is vegan, gluten-free, sugar-free and made in the UK. Each batch is third-party tested and Informed Sport certified for safe use by athletes.</p>",
+            "open": false
+          }
+        },
+        "harrods": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I buy NEU+?",
+            "answer": "<p>Online at neu-plus.com, in Harrods, London, and in 22 Day Lewis pharmacies.</p>",
+            "open": false
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How does delivery work?",
+            "answer": "<p>Free mainland UK delivery on all orders, including one-time purchases and the Discovery Box. Delivery to Northern Ireland is £3.50. Orders are dispatched within 2–3 working days.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "box",
+        "after_box",
+        "q1",
+        "q3",
+        "nmn",
+        "format",
+        "safety",
+        "q4",
+        "harrods",
+        "q5"
+      ],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Ask us anything?",
+        "faq_schema": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "ingredients": {
+      "type": "neu-ingredients-drawer",
+      "blocks": {
+        "nr": {
+          "type": "ingredient",
+          "settings": {
+            "tint": "#f6ecd2",
+            "name": "Nicotinamide riboside (NR)",
+            "dose": "300 mg",
+            "text": "A form of vitamin B3 your body can use to make NAD."
+          }
+        },
+        "tmg": {
+          "type": "ingredient",
+          "settings": {
+            "tint": "#f5d9e0",
+            "name": "Betaine (TMG)",
+            "dose": "250 mg",
+            "text": "TMG (trimethylglycine), also known as betaine, supports normal cellular function."
+          }
+        },
+        "vitc": {
+          "type": "ingredient",
+          "settings": {
+            "tint": "#f4f0cf",
+            "name": "Vitamin C",
+            "dose": "80 mg",
+            "text": "Contributes to the reduction of tiredness and fatigue."
+          }
+        },
+        "lemon_ginger": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Lemon & Ginger",
+            "title": "Ingredients",
+            "ingredients": "<p>Water, Nicotinamide Riboside Chloride, Betaine Anhydrous, Acids (Malic Acid, Citric Acid), Sodium Ascorbate (Vitamin C), Natural Flavourings (including Lemon & Ginger), Acidity Regulator (Sodium Citrate), Sweetener (Sucralose), DL-Alpha-Tocopheryl Acetate (Vitamin E)</p>",
+            "nutrition": ""
+          }
+        },
+        "mixed_berry": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Mixed Berry",
+            "title": "Ingredients",
+            "ingredients": "<p>Water, Nicotinamide Riboside Chloride, Betaine Anhydrous, Acids (Malic Acid, Citric Acid), Sodium Ascorbate (Vitamin C), Natural Flavouring (including Mixed Berry), Colouring Food (Black Carrot Extract), Acidity Regulator (Sodium Citrate), Sweetener (Sucralose), DL-Alpha-Tocopheryl Acetate (Vitamin E)</p>",
+            "nutrition": ""
+          }
+        }
+      },
+      "block_order": [
+        "nr",
+        "tmg",
+        "vitc",
+        "lemon_ginger",
+        "mixed_berry"
+      ],
+      "settings": {
+        "eyebrow": "In every NEU+ NAD shot",
+        "heading": "What's in each shot",
+        "intro": "<p>Three key ingredients, in one ready-to-drink shot. Made in the UK.</p>",
+        "footnote": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "faq",
+    "certifications",
+    "featured_in",
+    "stats",
+    "ingredients"
+  ]
+}

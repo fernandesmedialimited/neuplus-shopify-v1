@@ -4,6 +4,10 @@
   assign form_id = 'NeuBuyForm-' | append: block.id
 -%}
 
+{%- capture choices -%}
+  {% content_for 'blocks' %}
+{%- endcapture -%}
+
 <neu-buy-box class="neu-buy" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
   {%- form 'product', p, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
     <input type="hidden" name="id" value="{{ v.id }}" data-variant-input>
@@ -61,6 +65,14 @@
           </div>
         </fieldset>
       {%- endfor -%}
+      {%- assign other = block.settings.picker_link_product -%}
+      {%- if block.settings.picker_link_label != blank and other != blank and other.id != p.id -%}
+        <p class="neu-buy__picker-link">
+          <a class="neu-buy__link" href="{{ other.url }}">
+            {{- block.settings.picker_link_label | escape }}, {{ other.price | money_without_trailing_zeros -}}
+          </a>
+        </p>
+      {%- endif -%}
     {%- endif -%}
 
     {%- if block.settings.shipping_text != blank -%}
@@ -70,8 +82,14 @@
       </p>
     {%- endif -%}
 
-    <div class="neu-plans" role="radiogroup" aria-label="{{ block.settings.plans_label | escape }}">
-      {% content_for 'blocks' %}
+    {%- comment -%} Only a list of plan cards is a choice; box contents on their own are plain content {%- endcomment -%}
+    <div
+      class="neu-plans"
+      {% if choices contains 'data-plan-type' %}
+        role="radiogroup" aria-label="{{ block.settings.plans_label | escape }}"
+      {% endif %}
+    >
+      {{ choices }}
     </div>
 
     <div class="neu-total">
@@ -108,6 +126,12 @@
       </span>
     </button>
     <p class="neu-buy__error" role="alert" data-error></p>
+
+    {%- if block.settings.button_link_label != blank and block.settings.button_link_url != blank -%}
+      <a class="neu-buy__link neu-buy__link--button" href="{{ block.settings.button_link_url }}">
+        {{- block.settings.button_link_label | escape -}}
+      </a>
+    {%- endif -%}
 
     {%- if block.settings.dispatch_text != blank -%}
       <p class="neu-buy__dispatch">
@@ -169,7 +193,7 @@
 {
   "name": "NEU+ buy box",
   "tag": null,
-  "blocks": [{ "type": "_neu-plan" }],
+  "blocks": [{ "type": "_neu-plan" }, { "type": "_neu-box-contents" }],
   "settings": [
     {
       "type": "checkbox",
@@ -184,6 +208,18 @@
       "label": "Option chosen by the plan cards",
       "info": "This option is hidden from the picker. Each plan card sets its value with its Pack type setting.",
       "default": "Pack Types"
+    },
+    {
+      "type": "text",
+      "id": "picker_link_label",
+      "label": "Link under the flavour picker",
+      "info": "Points to the product below and ends with its price. Leave blank to hide."
+    },
+    {
+      "type": "product",
+      "id": "picker_link_product",
+      "label": "Product for that link",
+      "info": "e.g. the Discovery Box"
     },
     {
       "type": "text",
@@ -202,6 +238,17 @@
       "id": "button_label",
       "label": "Button label",
       "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "button_link_label",
+      "label": "Link under the button",
+      "info": "Leave blank to hide"
+    },
+    {
+      "type": "url",
+      "id": "button_link_url",
+      "label": "Link under the button goes to"
     },
     {
       "type": "text",

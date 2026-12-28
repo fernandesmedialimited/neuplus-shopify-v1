@@ -2,7 +2,8 @@
   Nutrition & ingredients drawer. Hidden until opened by any link to #neu-ingredients
   or any element with [data-neu-ingredients-open]. Slides in from the right on desktop
   and up from the bottom (swipe down to close) on mobile.
-  The flavour ingredient list follows the flavour picked in the buy box.
+  The flavour ingredient list follows the flavour picked in the buy box. A product with no
+  flavour to pick (the discovery box holds both) shows every list.
 {%- endcomment -%}
 {{ 'neu-product.css' | asset_url | stylesheet_tag }}
 {{ 'neu-ingredients.css' | asset_url | stylesheet_tag }}
@@ -95,7 +96,9 @@
           {%- liquid
             assign key = block.settings.flavour | strip | downcase
             assign show = false
-            if key != blank and current_options contains key
+            if p.has_only_default_variant
+              assign show = true
+            elsif key != blank and current_options contains key
               assign show = true
             elsif has_match == false
               assign first_flavour = first_flavour | default: block.id

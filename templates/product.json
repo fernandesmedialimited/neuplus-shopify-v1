@@ -42,6 +42,8 @@
           "settings": {
             "show_options": true,
             "plan_option": "Pack Types",
+            "picker_link_label": "Can't decide? Try both in the Discovery Box",
+            "picker_link_product": "neu-daily-nad-shots-12-shot-mixed-discovery-box",
             "plans_label": "Choose a plan",
             "show_quantity": true,
             "button_label": "Add to cart",
@@ -52,27 +54,27 @@
             "show_payment_icons": true
           },
           "blocks": {
-            "discovery": {
+            "once_12": {
               "type": "_neu-plan",
               "settings": {
-                "plan_type": "product",
-                "pack": "",
+                "plan_type": "one_time",
+                "pack": "12 Shots",
                 "selling_plan_id": "",
                 "plan_position": 1,
-                "product": "neu-daily-nad-shots-12-shot-mixed-discovery-box",
-                "secondary": true,
+                "product": "",
+                "secondary": false,
                 "selected": true,
-                "badge": "New? Start here",
-                "title": "Find Your Flavour",
-                "subtitle": "12 Shot Mixed Discovery Box",
+                "badge": "",
+                "title": "12 Shots",
+                "subtitle": "One-time purchase",
                 "subtitle_accent": false,
-                "perks": "6 Mixed Berry + 6 Lemon & Ginger\nTry both flavours before you commit\nDiscover your favourite flavour\nNo subscription or commitment",
+                "perks": "",
                 "perks_inline": false,
                 "chips": "Free mainland UK delivery",
                 "servings": 12,
                 "billing_months": 1,
                 "show_per_month": false,
-                "price_note": "One-time purchase"
+                "price_note": ""
               },
               "blocks": {}
             },
@@ -124,31 +126,6 @@
               },
               "blocks": {}
             },
-            "once_12": {
-              "type": "_neu-plan",
-              "settings": {
-                "plan_type": "one_time",
-                "pack": "12 Shots",
-                "selling_plan_id": "",
-                "plan_position": 1,
-                "product": "",
-                "secondary": false,
-                "selected": false,
-                "badge": "",
-                "title": "12 Shots",
-                "subtitle": "One-time purchase",
-                "subtitle_accent": false,
-                "perks": "",
-                "perks_inline": false,
-                "chips": "Free mainland UK delivery",
-                "servings": 12,
-                "billing_months": 1,
-                "show_per_month": false,
-                "price_note": ""
-              },
-              "blocks": {},
-              "disabled": true
-            },
             "once_24": {
               "type": "_neu-plan",
               "settings": {
@@ -199,10 +176,9 @@
             }
           },
           "block_order": [
-            "discovery",
+            "once_12",
             "sub_24",
             "sub_36",
-            "once_12",
             "once_24",
             "once_36"
           ]

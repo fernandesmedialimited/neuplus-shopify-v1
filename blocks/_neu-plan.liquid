@@ -10,6 +10,7 @@
   assign pack = s.pack | strip
 
   # The pack value (e.g. "24 Shots") picks the variant: same flavour as the current selection, this card's pack
+  assign missing_pack = false
   if pack != blank and type != 'product'
     assign pack_index = -1
     for option in p.options_with_values
@@ -36,6 +37,9 @@
           break
         endif
       endfor
+    else
+      # This product doesn't sell this pack, so the card would charge the page product's own price
+      assign missing_pack = true
     endif
   endif
   assign plan_price = target_variant.price
@@ -87,14 +91,20 @@
 
 {%- comment -%}
   A 'Different product' card with no product chosen would otherwise add the page's own product,
-  so it stays off the storefront until a product is picked.
+  so it stays off the storefront until a product is picked. The same goes for a pack this product doesn't sell.
 {%- endcomment -%}
-{%- if missing_product -%}
+{%- if missing_product or missing_pack -%}
   {%- if request.design_mode -%}
     <div class="neu-plan neu-plan--placeholder" {{ block.shopify_attributes }}>
       <span class="neu-plan__body">
         <span class="neu-plan__title">{{ s.title | escape }}</span>
-        <span class="neu-plan__subtitle">Choose the product in this card's settings. Hidden on the live store until then.</span>
+        <span class="neu-plan__subtitle">
+          {%- if missing_pack -%}
+            This product has no "{{ pack | escape }}" option, so this card is hidden on the live store.
+          {%- else -%}
+            Choose the product in this card's settings. Hidden on the live store until then.
+          {%- endif -%}
+        </span>
       </span>
     </div>
   {%- endif -%}

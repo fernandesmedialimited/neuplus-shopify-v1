@@ -153,6 +153,7 @@ class NeuBuyBox extends HTMLElement {
     this.qtyInput?.addEventListener('change', () => this.update());
     this.form.addEventListener('submit', (event) => this.onSubmit(event));
 
+    this.selectPlanFromUrl();
     if (this.plans.length && !this.plans.some((plan) => plan.querySelector('.neu-plan__radio')?.checked)) {
       const first = this.plans[0].querySelector('.neu-plan__radio');
       if (first) first.checked = true;
@@ -169,6 +170,25 @@ class NeuBuyBox extends HTMLElement {
     const radio = plan.querySelector('.neu-plan__radio');
     if (radio && !radio.checked) radio.checked = true;
     this.update();
+  }
+
+  /**
+   * Opens on the card a link asks for, e.g. ?variant=…&selling_plan=… from the home page buttons.
+   * Without one, the card marked as selected in the editor stays selected.
+   */
+  selectPlanFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const planId = params.get('selling_plan');
+    const linked = this.data.variants.find((variant) => String(variant.id) === params.get('variant'));
+
+    let candidates = this.plans.filter((plan) => plan.dataset.planType !== 'product' && plan.dataset.pack);
+    if (linked) candidates = candidates.filter((plan) => linked.options.includes(plan.dataset.pack));
+
+    const match =
+      (planId && candidates.find((plan) => this.priceFor(plan).planId === planId)) ||
+      (linked && (candidates.find((plan) => plan.dataset.planType === 'one_time') || candidates[0]));
+    const radio = match && match.querySelector('.neu-plan__radio');
+    if (radio) radio.checked = true;
   }
 
   get selectedPlan() {
@@ -223,19 +243,25 @@ class NeuBuyBox extends HTMLElement {
     );
   }
 
-  /** Keeps the URL and gallery in step with the variant that will be added to the cart. */
-  showVariant(variant) {
+  /**
+   * Keeps the URL and gallery in step with the variant that will be added to the cart. A selling plan from
+   * the link is dropped once another plan is picked, so a reload doesn't bring back the old choice.
+   */
+  showVariant(variant, planId = '') {
     const id = String(variant.id);
-    if (id === this.shownVariantId) return;
+    const variantChanged = id !== this.shownVariantId;
+    if (!variantChanged && planId === this.shownPlanId) return;
     const firstRun = !this.shownVariantId;
     this.shownVariantId = id;
+    this.shownPlanId = planId;
     if (firstRun) return;
 
     const url = new URL(window.location.href);
     url.searchParams.set('variant', id);
+    if (url.searchParams.get('selling_plan') !== planId) url.searchParams.delete('selling_plan');
     window.history.replaceState({}, '', url.toString());
 
-    document.dispatchEvent(new CustomEvent(VARIANT_EVENT, { detail: { variant } }));
+    if (variantChanged) document.dispatchEvent(new CustomEvent(VARIANT_EVENT, { detail: { variant } }));
   }
 
   /**
@@ -341,7 +367,7 @@ class NeuBuyBox extends HTMLElement {
     const total = resolved.price * this.quantity;
     const compare = resolved.variant.price * months * this.quantity;
 
-    this.showVariant(resolved.variant);
+    this.showVariant(resolved.variant, resolved.planId);
 
     this.variantInput.value = resolved.variantId;
     this.planInput.value = resolved.planId;
